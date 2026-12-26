@@ -1,35 +1,35 @@
-# Forensics社課3/24
-* <font size='5px' color='#FF7F50'>**介紹kali**</font>
-* <font size='5px' color='#FF7F50'>**介紹picoCTF**</font>
-* <font size='5px' color='#FF7F50'>**介紹鑑識**</font>
-    * <font size='5px' color='#FF7F50'>**基本題目練習&&講解**</font>
+# 隱寫術與數位鑑識入門｜3 月 24 日資安社講義
 
-## 介紹kali
-### [<font color='deep red'>甚麼是kali?</font>](https://zh.wikipedia.org/zh-tw/Kali_Linux) <-網址
-* 駭客的好工具
-  <font color='blue'>原意是想設計給滲透測試使用，但在駭客手中就變他的攻擊利器</font>
-* 設計用於數位鑑識和滲透測試
-* 基於 Debian 的 Linux 發行版
-### [<font color='deep red'>安裝kali</font>](https://ithelp.ithome.com.tw/articles/10298620) <-網址
-* 按照網址內步驟，幫助我們安裝kali
-* 最低要求
+一張看起來普通的圖片，除了畫面本身，還有哪些資訊值得留意？這堂課給第一次接觸數位鑑識和 CTF 的同學，先介紹練習環境與題型，再討論隱寫術在鑑識中的角色。
 
-1. 安裝 Kali Linux 需要至少 3.8 GB 的硬碟空間。
-2. i386 和 AMD64 架構需要至少 512 MB 的記憶體。
-3. 可引導的 CD-DVD 光碟機或USB隨身碟。
+## 課前先想三個問題
 
-* 建議要求
-1. 10.0 GB 硬碟空間，最好是SSD。
-2. 至少有 2048 MB RAM。
-## 介紹picoCTF
-### [<font color='deep red'>甚麼是picoCTF?</font>](https://picoctf.org/) <-網址
+1. 檔案名稱、實際格式和檔案內容各能告訴我們什麼？
+2. 圖片的附加資訊有哪些可能的正常來源？
+3. 如果只看到一個可疑線索，還需要什麼證據才能支持結論？
+
+請使用社課提供或獲授權的練習素材。保留原檔，以副本進行課堂練習，並將自己的觀察與推論分開記錄。
+
+## 課程導覽
+
+[練習環境](#練習環境) · [認識 picoCTF](#認識-picoctf) · [數位鑑識與隱寫術](#forensics-數位鑑識)
+
+## 練習環境
+
+Kali Linux 是以 Debian 為基礎的 Linux 發行版。這堂課用它介紹數位鑑識工具。以下連結保留當時的參考資料，硬體與版本需求請依實際使用的發行版確認。
+
+[Kali Linux 簡介](https://zh.wikipedia.org/zh-tw/Kali_Linux) · [社課安裝參考](https://ithelp.ithome.com.tw/articles/10298620)
+
+## 認識 picoCTF
+
+### [甚麼是picoCTF?](https://picoctf.org/)
 * picoCTF 是一個免費的資訊安全教育計畫，其中的原創內容建立在由美國卡內基．梅隆大學的資安專家們所建立的 CTF 框架上
 * 簡單來說就是一個可以供大家做CTF的地方
 
-### [<font color='deep red'>註冊、登入 picoCTF</font>](https://play.picoctf.org/login) <-網址
+### [註冊、登入 picoCTF](https://play.picoctf.org/login)
 * 以後在家可以自己練習題目，大部分題目網路上都有解答
 * 登入完可以按上方的Pratice
-### <font color='deep red'>CTF常見領域分類</font>
+### CTF 常見領域分類
 CTF 比賽中，大概可以分成六大類的題型：
 
 * Web Exploitation 網路弱點
@@ -40,37 +40,37 @@ CTF 比賽中，大概可以分成六大類的題型：
 (發音為：碰！) 這個不好翻譯，大致上就是尋找二進制檔案、執行檔的漏洞，或是取得 shell 控制權
 * MISC 雜項
 
-### [<font color='deep red'>想玩其他CTF平台?!</font>](https://dd13036.blogspot.com/2019/06/ctf.html) <-網址
+### [想玩其他CTF平台?!](https://dd13036.blogspot.com/2019/06/ctf.html)
 
-## Foriensics 鑑識
+## Forensics 數位鑑識
 
 [Wikipedia](https://zh.wikipedia.org/zh-tw/%E6%95%B8%E4%BD%8D%E9%91%91%E8%AD%98)
-### <font color='deep red'>Steganography隱寫術</font>
+### Steganography 隱寫術
 隱寫技術的類型(Types of Steganography)
 * 圖片隱寫(Image Steganography)
-  <font color='deep blue'>相關工具：QuickStego、Steghide、zsteg、HxD、CryptaPix、BinWalk</font>
+  相關工具：QuickStego、Steghide、zsteg、HxD、CryptaPix、BinWalk
 * 文件隱寫(Document Steganography)
-  <font color='deep blue'>相關工具：StegoStick、StegJ</font>
+  相關工具：StegoStick、StegJ
 * 影片隱寫(Video Steganography)
-  <font color='deep blue'>相關工具：OmniHide、StegoStick、OpenPuff</font>
+  相關工具：OmniHide、StegoStick、OpenPuff
 * 聲音隱寫(Audio Steganography)
-  <font color='deep blue'>相關工具：WavSteg、AudioStego、DeepSound</font>
+  相關工具：WavSteg、AudioStego、DeepSound
 * 資料夾隱寫(Folder Steganography)
 * 網頁隱寫(Web Steganography)
 * 電子郵件隱寫(Email Steganography)
-### <font color='deep red'>有趣工具和指令</font>
+### 有趣工具和指令
  * steghide 
  * binwalk
  * strings
  * grep
  * dd
- <font color='deep blue'>一個用於從一個位置複製二進制數據到另一個位置的命令行工具。</font>
+ 一個用於從一個位置複製二進制數據到另一個位置的命令行工具。
  * wireshark
- <font color='deep blue'>網路封包分析工具，可用於檢查網路流量中的隱藏信息。</font>
+ 網路封包分析工具，可用於檢查網路流量中的隱藏信息。
  * hexdump
- <font color='deep blue'>一個在二進制文件中查看十六進制數據的命令行工具。</font>
+ 一個在二進制文件中查看十六進制數據的命令行工具。
  * exiftool
- <font color='deep blue'>一個用於讀取和編輯圖像、音頻、視頻和PDF等媒體文件的元數據的工具。</font>
+ 一個用於讀取和編輯圖像、音頻、視頻和PDF等媒體文件的元數據的工具。
  
  
 #### steghide 
@@ -90,7 +90,7 @@ $steghide embed -cf picture.jpg -ef secret.t
 $steghide extract -sf picture.jpg
 $steghide info picture.jpg
 ```
- <font color='deep blue'>幫大家補充一點點linux最最最基本指令</font>
+ 幫大家補充一點點linux最最最基本指令
  ```bash
 $wget 網址 #下載
 $cd [directory] #到某個目的
@@ -113,7 +113,7 @@ $rm file1 #刪除單一檔案，要刪除資料夾要-r遞迴
 #### binwalk
 ---
 
- <font color='deep blue'>跟steghide區別</font>
+ 跟steghide區別
 ![](https://i.imgur.com/ityc41v.png)
 [安裝方式&&教學](https://cloud.tencent.com/developer/article/1515285)
 ```bash
@@ -160,5 +160,3 @@ $strings file | grep picoCTF{.*}
 #### 最後
 ---
 上面題目很多，大家可以加以練習，我覺得成長最快的方式是要記錄，做個筆記之類的，[這是我的筆記](https://hackmd.io/@LKanFpXQTUSJayug7EHeiA/rJqLG8Qdj)，但其實大部分題目都找的到答案。
-
-
